@@ -1,0 +1,32 @@
+# Memory Index
+
+- [Invisible ball definition](feedback_invisible_definition.md) — "invisible" = reduce size until imperceptible to naked eye, not pipeline removal
+- [Project directory structure](project_directory_structure.md) — layout; spot-the-ball-2.0 MOVED to workspace root Aug 2026 (no longer under code/)
+- [DRILLS location & git](project_drills_location.md) — DRILLS moved into code/spot-the-ball-2.0/ (remote nithil08); syncs to GitHub, _frames cache gitignored
+- [Natural gameplay clips](feedback_natural_gameplay_clips.md) — clips must look natural/continuous, no goals, tracking camera not wide crops; green jerseys = goalkeepers
+- [Ball ground-truth via diff](reference_ball_ground_truth_diff.md) — exact ball location = diff visible vs invisible-ball render of same deterministic state
+- [Referee B&W striped](feedback_referee_bw_striped.md) — ALWAYS render referee/officials in black-and-white striped jersey (baked into bundles via apply_bw_referee_kit.py)
+- [Referee invisible](feedback_referee_invisible.md) — officials shrunk to 2% (invisible) via engine change (humanoidbase renderScale + playerofficial 0.02f, rebuilt libgame.dylib); automatic for every clip
+- [Player invisible (built)](reference_player_invisible_feasibility.md) — IMPLEMENTED: hide field players but keep them in play via GFOOTBALL_HIDE_SLOTS env var (team.cpp renderScale, rebuilt libgame.dylib); gen_player_count_clips.py makes 15 count-change demo clips
+- [Gemini eval](project_gemini_eval.md) — gemini_spot_ball.py tests Gemini on the 30_1s_visible_4s_invisible batch (16x6 grid, red circle + invisible ball); final-frame GT remapped from natural_30_5s_grid
+- [Locked format 16x6 noname](feedback_locked_format_16x6_noname.md) — benchmark is LOCKED to 16x6 grid + noname (no player names); never revert to 32x12 or named renders
+- [Camera framing offset](project_camera_framing_offset.md) — GFOOTBALL_CAM_OFFSET_X/_Y engine change breaks the grid centre bias; centre bias is camera geometry, not scenario design
+- [Kit colours](feedback_kit_colors.md) — team A BLUE, team B RED; goalkeepers a PALE version of their OWN team colour (changed Aug 2026, was yellow)
+- [Auto-commit](feedback_auto_commit.md) — commit and push automatically as work completes; never stop to ask
+- [People in frame counts](reference_people_in_frame_counts.md) — exact per-frame headcounts for 30_1s_visible_4s_invisible via per-slot hide-and-diff; colour segmentation does NOT work
+- [GEN2 batch](project_gen2_batch.md) — 160-clip classification set (headers/corners/GK throws/player-delta); PAUSED mid-build, see GEN2/RESUME.md
+- [GEN2 v2 incoherent play](project_gen2_v2_incoherent_play.md) — "bouncy/illogical" v2 clips = lopsided difficulty + offsides off + occupancy gate, NOT physics (measured, ruled out)
+- [GEN3 pilot batch](project_gen3_batch.md) — 24-clip Stanford pilot (exact counts 8-19, 15 special situations); BUILT and verified 30 Aug 2026, see GEN3/RESUME.md
+- [INTRO clips](project_intro_clips.md) — two 20 s locked-format intro clips (16 Sep 2026); watchability gate, continuity is the cost at 20 s
+- [GEN3 scene graphs](project_gen3_scene_graph.md) — per-frame JSON game state (free from sweep logs); pixel/in-shot data needs a 23-pass probe; 12/12 start-team split now locked
+- [Reproducibility & counterfactuals](project_reproducibility_counterfactual.md) — all 24 GEN3 clips bit-exact reproducible (reproduce_clip.py rebuilds byte-identical .movs); counterfactuals must branch at frame 0, set_state can't intervene
+- [GEN3_HARD batch](project_gen3_hard_batch.md) — GEN3 spec at difficulty 0.95 both sides; REPAIRED 23 Sep 2026 (15 kept, 9 rebuilt, renumbered by level, all checks pass)
+- [Player-count probe resolution](reference_player_count_probe_resolution.md) — the solo probe must run FULL-res and count body, not shadow; half-res broke 9 of 24 counts
+- [launchd blocked by TCC](reference_launchd_tcc_desktop.md) — scheduled jobs can't touch ~/Desktop; nohup from the privileged session instead
+- [gfootball engine facts](reference_gfootball_engine_facts.md) — render is free vs step; GM_KICKOFF never fires; corners ~0.03/match; GK kit is one global texture
+- [Goal clips](project_goal_clips.md) — no shipped clip has a goal (continuous() rejects them); GOALS/render_goal.py re-cuts the 621 sweep goals
+- [Restart clips show their restart](feedback_restart_clips_show_restart.md) — corner/kick-off/GK-throw clips must open at or before the delivery (start <= anchor); GEN3 + GEN3_HARD rebuilt 21 Sep 2026
+- [Soccer repo = cicl-stanford/soccer](reference_cicl_stanford_soccer_repo.md) — "the soccer github" is the private Stanford lab repo, no local clone; lab template folders are off-limits
+- [mp4 not mov](feedback_mp4_not_mov.md) — ship clips as .mp4 always; remux with `-c copy` (renders are already H.264), never re-encode
+- [Model prompts](reference_model_prompts.md) — v1 is built in code in gemini_spot_ball.py (render it, don't retype); v2 forces an answer
+- [Recompose from render cache](reference_recompose_from_render_cache.md) — overlay-only changes never need a re-render; verify byte-for-byte. Covers build_grid(labels=False)
