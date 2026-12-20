@@ -31,3 +31,4 @@
 - [Model prompts](reference_model_prompts.md) — v1 is built in code in gemini_spot_ball.py (render it, don't retype); v2 forces an answer
 - [Recompose from render cache](reference_recompose_from_render_cache.md) — overlay-only changes never need a re-render; verify byte-for-byte. Covers build_grid(labels=False)
 - [Gemini reasoning traces](project_gemini_reasoning_traces.md) — GEMINI_TRACES/ parses ball path from Gemini reasoning vs GEN3_HARD_TWO per-frame truth; lab data gitignored (public repo)
+- [No Claude credit in lab repo](feedback_lab_repo_no_claude_credit.md) — cicl-stanford/soccer commits are Nithil Joshi (noreply) only; never a Claude co-author line
