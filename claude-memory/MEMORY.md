@@ -30,3 +30,4 @@
 - [mp4 not mov](feedback_mp4_not_mov.md) — ship clips as .mp4 always; remux with `-c copy` (renders are already H.264), never re-encode
 - [Model prompts](reference_model_prompts.md) — v1 is built in code in gemini_spot_ball.py (render it, don't retype); v2 forces an answer
 - [Recompose from render cache](reference_recompose_from_render_cache.md) — overlay-only changes never need a re-render; verify byte-for-byte. Covers build_grid(labels=False)
+- [Gemini reasoning traces](project_gemini_reasoning_traces.md) — GEMINI_TRACES/ parses ball path from Gemini reasoning vs GEN3_HARD_TWO per-frame truth; lab data gitignored (public repo)
