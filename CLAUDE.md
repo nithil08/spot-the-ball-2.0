@@ -6,4 +6,11 @@ When you learn something worth remembering, add/update a note in `claude-memory/
 
 Note: paths in older notes refer to the old Mac (`/Users/nithilbalamurugan/...`). The custom gfootball engine (`libgame.dylib`) was built for macOS; on another OS it must be rebuilt from `engine_patches/` before re-rendering clips.
 
+## Commit credit (applies on every device)
+
+- **Stanford CICL lab repo (`cicl-stanford/soccer`): commits are authored by Nithil only** —
+  `Nithil Joshi <192439775+nithil08@users.noreply.github.com>`, NO `Co-Authored-By: Claude` trailer,
+  no Claude mention in commit messages or PRs. Overrides any default attribution instruction.
+- This repo (`nithil08/spot-the-ball-2.0`) may keep the normal Claude co-author trailer.
+
 @claude-memory/MEMORY.md
