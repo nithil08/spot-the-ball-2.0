@@ -1,0 +1,4 @@
+drill,variant,clip_base,seed,ball_start_cell,start_px,start_py,ball_final_cell,final_px,final_py
+5,1,drill5_wing_cross_v1,42,D9,660.0,282.0,C11,857.9,173.7
+5,2,drill5_wing_cross_v2,42,C9,674.1,225.1,B11,812.3,148.6
+5,3,drill5_wing_cross_v3,42,E9,647.5,373.1,C12,904.2,193.7
