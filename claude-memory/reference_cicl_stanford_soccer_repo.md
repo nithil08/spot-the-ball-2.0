@@ -58,3 +58,9 @@ Two traps:
   clip tree does not break the experiment — but do not try to renumber or dedupe it.
 
 Clips are shipped as `.mp4` — see [[feedback-mp4-not-mov]].
+
+**Update 20 Dec 2026:** the lab repo now also has `gen3_hard_two/` (clips, `final_frame/`,
+`review/` with `gen3_hard_two_ball_by_frame.xlsx` and `ball_paths/clip_01..24.png +
+all_clips_overview.png` — the per-second ground-truth ball-path maps), `data/gemini/*.csv`
+(Divya's Gemini runs) and `code/gemini/predict_ball_prompt.py`. The human experiment moved
+from `experiments/exp_1/` to `docs/exp_1/`.
