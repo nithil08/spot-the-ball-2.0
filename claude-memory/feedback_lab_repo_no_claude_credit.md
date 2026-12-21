@@ -12,4 +12,5 @@ trailer, no Claude mention in commit messages or PRs. Commit as
 **Why:** user instruction, 20 Dec 2026 — "never say commit by claude, it always has to be by nithil".
 **How to apply:** set `git config user.name/user.email` in the lab clone before committing; drop the trailer.
 
-Scope: ONLY the lab repo. The personal repo `nithil08/spot-the-ball-2.0` may keep the normal Claude co-author trailer (user confirmed 2026-12-20).
+Scope: the lab repo AND, since 21 Dec 2026 (user asked for "the same credit"), the personal repo
+`nithil08/spot-the-ball-2.0`. Neither gets a Claude trailer.
