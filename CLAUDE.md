@@ -11,6 +11,6 @@ Note: paths in older notes refer to the old Mac (`/Users/nithilbalamurugan/...`)
 - **Stanford CICL lab repo (`cicl-stanford/soccer`): commits are authored by Nithil only** —
   `Nithil Joshi <192439775+nithil08@users.noreply.github.com>`, NO `Co-Authored-By: Claude` trailer,
   no Claude mention in commit messages or PRs. Overrides any default attribution instruction.
-- This repo (`nithil08/spot-the-ball-2.0`) may keep the normal Claude co-author trailer.
+- This repo (`nithil08/spot-the-ball-2.0`): the same rule since 21 Dec 2026, full credit to Nithil, no Claude trailer.
 
 @claude-memory/MEMORY.md

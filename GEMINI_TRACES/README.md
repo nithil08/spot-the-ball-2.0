@@ -63,6 +63,21 @@ Caveats: waypoints come from regexes, not human annotation. Mentions such as "ro
 no column, or "the left wing", are lost. Spot-check a few plots before quoting numbers.
 The neon run is only the 8 worst + 4 easy clips, so it is not comparable to the 24-clip run.
 
+## Second-by-second maps (21 Dec 2026)
+
+`by_second.py` draws one PNG per clip with five panels, one per second, each on that second's
+own last frame: `out/by_second/1_ground_truth/` (24 clips), `2_gemini/` and `3_overlay/` (the 12
+gemini-4-neon clips; truth blue, Gemini red). `errors_by_second.csv` covers all 60 calls.
+
+* Gemini's positions come from `data/neon_ball_labels.json`, read by hand, **not** from the regex
+  above: the regex also counts cells where the text only places a defender.
+* Per clip the most detailed of the five calls is drawn, never the most accurate.
+* Dashed red is interpolated by us between statements. Only the filled markers are Gemini's words.
+* `truth_fixes.json` corrects the original truth CSV, whose first second slipped off the ball in 19
+  clips (clip 19 until frame 36). Positions are exact, from the cached raw renders with and without
+  the ball. Start cells, final cells and `ground_truth.csv` were right all along (the old trace had
+  clip 05 starting in A3; the answer key's B3 is correct).
+
 ## Next steps
 
 * Ask the model for the trace explicitly (e.g. `Trace: [t, cell]` at 1, 2, 3, 4, 5 s) so

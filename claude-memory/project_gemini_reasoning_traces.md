@@ -22,3 +22,14 @@ First result (20 Dec 2026): only gemini-4-neon and gemini-2.5-flash write tracea
 gemini-3.8-flash mostly gives the endpoint only. Neon's waypoints sit near the true path (0.67
 cells) but are mistimed; 2.5-flash's are invented (~2.5-3 cells off). Proposed fix: ask for an
 explicit timed trace in the prompt. Relates to [[project-gemini-eval]], [[reference-model-prompts]].
+
+**21 Dec 2026:** `by_second.py` draws second-by-second maps (truth blue, Gemini red, five panels per
+clip) into `out/by_second/`. Uses hand-read ball labels (`data/neon_ball_labels.json`, gitignored)
+because the regex parser counts defenders' cells as ball positions, so the regex numbers above are
+suspect.
+
+**Truth trace fixed 21 Dec 2026:** the original per-frame CSV/xlsx slipped off the ball in second 1 of
+19 clips (clip 19 to frame 36). Exact positions come from the raw vis/inv renders in WSL
+`~/stb_cache/GEN3_HARD_TWO/renders` (diff works for ALL 125 frames, never track by blob). Fixed in
+the lab repo (`gen3_hard_two/review/`) and in `GEMINI_TRACES/truth_fixes.json`; the copies in
+`Nithil Research/` and `MAC_RESEARCH_FOLDER/` are still the old ones. `ground_truth.csv` was never wrong.
